@@ -1,0 +1,154 @@
+{
+  "info": {
+    "_postman_id": "5b5941ec-feda-4aa0-8a26-c42eeec1eff2",
+    "name": "Pokemon API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52870798",
+    "_collection_link": "https://go.postman.co/collection/52870798-5b5941ec-feda-4aa0-8a26-c42eeec1eff2?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Berries",
+      "item": [
+        {
+          "name": "List berries",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/berry/",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "berry",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get a berries",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Body matches string\", function () {\r\n    pm.expect(pm.response.text()).to.include('pecha');\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/berry/3/",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "berry",
+                "3",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List berry firmness",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/berry-firmness/",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "berry-firmness",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get berry by firmness",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/berry-firmness/1",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "berry-firmness",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List berry flavors",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/berry-flavor/",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "berry-flavor",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get berries by flavor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{URL}}/berry-flavor/1/",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "berry-flavor",
+                "1",
+                ""
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "URL",
+      "value": "https://pokeapi.co/api/v2"
+    }
+  ]
+}
